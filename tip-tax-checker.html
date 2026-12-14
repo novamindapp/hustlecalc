@@ -1,94 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>No Tax on Tips Calculator 2026 — How Much Tax Are You Losing on Your Tips? | HustleCalc</title>
-<meta name="description" content="Free 2026 'No Tax on Tips' calculator. See your qualified tips deduction (up to $25,000 under the One Big Beautiful Bill Act, IRS Schedule 1-A) and how much federal tax it saves you. Estimate only — not tax advice.">
-<meta property="og:title" content="How Much Tax Are You Losing on Your Tips?">
-<meta property="og:description" content="Tipped workers can deduct up to $25,000 of tips in 2025–2028. Check your deduction and tax saved in 20 seconds — free.">
-<meta property="og:type" content="website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No Tax on Tips Calculator 2026 &middot; How Much Tax Are You Losing on Your Tips? | HustleCalc</title>
+<meta name="description" content="Free 2026 'No Tax on Tips' calculator. See your qualified tips deduction (up to $25,000 under the One Big Beautiful Bill Act, IRS Schedule 1-A) and how much federal tax it saves you. Estimate only, not tax advice.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<meta name="google-site-verification" content="euVOx2u0GRtHUOgBG1Jltp1zSuDpt5xNJvpYNIyN7kU">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <style>
-  :root{
-    --green:#046c4e; --green-dark:#035a40; --ink:#12211b; --muted:#5c6f66;
-    --bg:#e8efeb; --card:#ffffff; --border:#a3bcb0; --soft:#eef5f1;
-    --warn-bg:#fdf3e3; --warn-border:#e3b23c; --bad-bg:#fdecec; --bad-border:#d9534f;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding:16px 12px 40px;}
-  .wrap{max-width:640px; margin:0 auto;}
-  header{text-align:center; padding:18px 6px 8px;}
-  .brand{font-weight:800; letter-spacing:.4px; color:var(--green); font-size:15px; text-transform:uppercase;}
-  h1{font-size:30px; line-height:1.15; margin:8px 0 8px;}
-  h1 .hl{color:var(--green);}
-  .sub{color:var(--muted); font-size:16px; max-width:520px; margin:0 auto;}
-  .card{background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:20px 18px; margin-top:18px; box-shadow:0 2px 8px rgba(4,108,78,.06);}
-  label{display:block; font-weight:700; font-size:14px; margin:16px 0 6px;}
-  label:first-child{margin-top:0;}
-  .hint{font-weight:400; color:var(--muted); font-size:12.5px; margin-top:2px;}
-  input,select{width:100%; font-size:17px; padding:12px 12px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--ink);}
-  input:focus,select:focus{outline:2px solid var(--green); outline-offset:1px;}
-  .seg{display:flex; gap:8px;}
-  .seg button{flex:1; padding:12px 6px; font-size:15px; font-weight:700; border:1.5px solid var(--border); background:var(--soft); color:var(--ink); border-radius:10px; cursor:pointer;}
-  .seg button.on{background:var(--green); border-color:var(--green); color:#fff;}
-  .cta{width:100%; margin-top:22px; padding:16px; font-size:18px; font-weight:800; background:var(--green); color:#fff; border:none; border-radius:12px; cursor:pointer;}
-  .cta:active{background:var(--green-dark);}
-  .example{background:none; border:none; color:var(--green); font-weight:700; font-size:14px; cursor:pointer; display:block; margin:12px auto 0; text-decoration:underline;}
-  #result{display:none;}
-  .big{text-align:center; padding:6px 0 2px;}
-  .big .amt{font-size:46px; font-weight:900; color:var(--green); line-height:1.05;}
-  .big .cap{color:var(--muted); font-size:14.5px; margin-top:4px;}
-  table{width:100%; border-collapse:collapse; margin-top:16px; font-size:15px;}
-  td{padding:9px 4px; border-top:1px solid #dce7e0;}
-  td:last-child{text-align:right; font-weight:700; white-space:nowrap;}
-  tr.total td{font-size:16.5px; border-top:2px solid var(--green);}
-  .note{margin-top:14px; font-size:13.5px; padding:12px 14px; border-radius:10px; background:var(--soft); border:1px solid var(--border);}
-  .note.warn{background:var(--warn-bg); border-color:var(--warn-border);}
-  .note.bad{background:var(--bad-bg); border-color:var(--bad-border);}
-  .share{display:flex; gap:8px; margin-top:16px;}
-  .share button,.share a{flex:1; text-align:center; padding:13px 6px; font-size:15px; font-weight:800; border-radius:10px; cursor:pointer; text-decoration:none;}
-  .share .main{background:var(--ink); color:#fff; border:none;}
-  .share .x{background:#fff; color:var(--ink); border:1.5px solid var(--border);}
-  .fullcalc{display:block; margin-top:14px; text-align:center; background:var(--green); color:#fff; font-weight:800; font-size:16.5px; padding:14px; border-radius:10px; text-decoration:none;}
-  .fullcalc-cap{text-align:center; color:var(--muted); font-size:12.5px; margin-top:6px;}
-  .pro a.keylink{display:inline; background:none; padding:0; margin:0; color:#7fd1ae; text-decoration:underline; font-size:13px; font-weight:600;}
-  .pro{background:var(--ink); color:#fff; border-radius:16px; padding:22px 18px; margin-top:18px; text-align:center;}
-  .pro h2{font-size:21px; margin-bottom:6px;}
-  .pro p{color:#cfe0d7; font-size:14.5px;}
-  .pro a{display:block; margin-top:14px; background:var(--green); color:#fff; font-weight:800; font-size:17px; padding:14px; border-radius:10px; text-decoration:none;}
-  .pro .small{margin-top:8px; font-size:12.5px; color:#9fb8ab;}
-  .faq h2{font-size:19px; margin-bottom:8px;}
-  .faq h3{font-size:15.5px; margin:14px 0 4px;}
-  .faq p{font-size:14.5px; color:#33463c;}
-  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px; padding:0 8px;}
-  footer a{color:var(--green);}
-  .adslot{margin-top:18px; text-align:center; min-height:10px;}
+/* ============================================================
+   HustleCalc — shared theme for the tool and legal pages
+   Same tokens, type and components as index.html
+   ============================================================ */
+:root{
+  --paper:#f6f2ea;
+  --card:#fffdf8;
+  --ink:#16191a;
+  --ink2:#3d4548;
+  --muted:#6d7679;
+  --rule:#e2dbcd;
+  --rule2:#cbc2b0;
+  --accent:#12503c;
+  --accent-soft:#e7efe9;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* aliases kept so older inline styles keep resolving */
+  --green:var(--accent);
+  --green-dark:#0d3f2f;
+  --bg:var(--paper);
+  --border:var(--rule2);
+  --soft:var(--accent-soft);
+  --warn-bg:#fbf3e2;
+  --warn-border:#d9b26a;
+  --bad-bg:#fbeeee;
+  --bad-border:#c98080;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+::selection{background:#d8e6dc}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+[id]{scroll-margin-top:84px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,234,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+.wordmark{
+  display:inline-flex;align-items:baseline;gap:9px;
+  font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.015em;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.wordmark em{font-style:normal;font-size:11px;font-family:var(--sans);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topnav{display:flex;align-items:center;gap:22px}
+.topnav a{font-size:14px;color:var(--ink2);text-decoration:none}
+.topnav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.topnav a.topcta{color:var(--accent);font-weight:600}
+@media(max-width:720px){
+  .topnav a.opt{display:none}
+  .topnav{gap:16px}
+  .wordmark{font-size:21px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 6px;max-width:720px}
+.eyebrow{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(29px,4.6vw,42px);line-height:1.12;letter-spacing:-.018em;
+  margin-top:12px;
+}
+.hero h1 .hl{color:var(--accent)}
+.hero .sub{margin-top:14px;font-size:16.5px;color:var(--ink2);max-width:62ch}
+.hero .sub strong{color:var(--ink)}
+@media(max-width:720px){.hero{padding-top:30px}}
+
+/* ---------- panels ---------- */
+.card{
+  background:var(--card);border:1px solid var(--rule);
+  padding:clamp(18px,3vw,28px);margin-top:26px;
+}
+.card > h2:first-child{font-family:var(--serif);font-size:21px;font-weight:600}
+.card h2{font-family:var(--serif);font-weight:600}
+.card h3{font-size:15.5px;font-weight:600;color:var(--ink)}
+.section{border-top:1px solid var(--rule2);margin-top:40px;padding-top:24px}
+.section > h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);font-weight:600;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin-top:8px;max-width:68ch}
+
+/* ---------- form ---------- */
+label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:18px 0 6px}
+label:first-child{margin-top:0}
+.hint{font-weight:400;color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.45}
+input[type=number],input[type=text],select{
+  width:100%;height:46px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1px solid var(--rule2);border-radius:2px;
+  font-variant-numeric:tabular-nums;
+}
+input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,80,60,.10)}
+.row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.row2 > div{min-width:0}
+
+/* segmented control */
+.seg{display:grid;gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.four{grid-template-columns:1fr 1fr}
+@media(min-width:560px){.seg.four{grid-template-columns:repeat(4,1fr)}}
+.seg button{
+  font:inherit;font-size:14px;padding:11px 8px;cursor:pointer;
+  border:1px solid var(--rule2);background:#fff;color:var(--ink2);border-radius:2px;
+}
+.seg button:hover{border-color:var(--ink2)}
+.seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* preset chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{
+  font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer;
+  border:1px solid var(--rule2);background:#fff;color:var(--ink2);border-radius:2px;
+}
+.chips button:hover{border-color:var(--ink2)}
+
+/* primary actions */
+.cta{
+  display:block;width:100%;margin-top:22px;padding:13px 22px;
+  font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:2px;
+}
+.cta:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.example{
+  display:block;margin:14px auto 0;padding:0;background:none;border:0;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.btn{
+  display:inline-block;font:inherit;font-size:15px;font-weight:600;
+  padding:12px 22px;border-radius:2px;border:1px solid var(--accent);
+  background:var(--accent);color:#fff;text-decoration:none;text-align:center;cursor:pointer;
+}
+.btn-ghost{background:#fff;color:var(--accent)}
+.btn-ghost:hover{background:var(--accent-soft)}
+.fullcalc{
+  display:block;margin-top:18px;padding:13px 20px;text-align:center;text-decoration:none;
+  border:1px solid var(--accent);background:#fff;color:var(--accent);
+  font-size:15px;font-weight:600;border-radius:2px;
+}
+.fullcalc:hover{background:var(--accent-soft)}
+.fullcalc-cap{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.45}
+.share{display:grid;gap:8px;margin-top:18px}
+@media(min-width:480px){.share{grid-template-columns:1fr 1fr}}
+.share button,.share a{
+  display:block;padding:12px 10px;font:inherit;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;border-radius:2px;
+}
+.share .main{background:var(--accent);border:1px solid var(--accent);color:#fff}
+.share .x{background:#fff;border:1px solid var(--rule2);color:var(--ink2)}
+.share .x:hover{border-color:var(--ink2)}
+
+/* ---------- result ---------- */
+#result{display:none}
+.big{padding:4px 0 2px;border-bottom:1px solid var(--rule2);padding-bottom:18px}
+.big .amt{
+  font-family:var(--sans);font-variant-numeric:tabular-nums;
+  font-size:clamp(38px,9vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--ink);
+}
+.big .cap{color:var(--muted);font-size:13.5px;margin-top:8px;max-width:46ch}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px;font-variant-numeric:tabular-nums}
+th{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 0 8px;border-bottom:1px solid var(--rule2);
+}
+th:last-child{text-align:right}
+td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+tr.total td{font-weight:600;border-bottom:1px solid var(--rule2)}
+.reftable td:first-child{font-weight:500}
+
+/* notes */
+.note{
+  margin-top:18px;padding:12px 16px;font-size:13.5px;line-height:1.55;color:var(--ink2);
+  background:var(--card);border-left:3px solid var(--accent);
+}
+.note.warn{background:var(--warn-bg);border-left-color:var(--warn-border)}
+.note.bad{background:var(--bad-bg);border-left-color:var(--bad-border)}
+
+/* overtime block */
+.otwrap{margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
+.otwrap label.toggle{display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;font-size:14.5px;font-weight:600}
+.otwrap input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
+#otBox{display:none;margin-top:4px}
+
+/* ---------- pro block ---------- */
+.pro{
+  background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  padding:clamp(20px,3vw,28px);margin-top:34px;
+}
+.pro h2{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink)}
+.pro p{color:var(--ink2);font-size:15px;margin-top:8px}
+.pro > a{
+  display:inline-block;margin-top:16px;padding:12px 22px;border-radius:2px;
+  background:var(--accent);color:#fff;font-size:15px;font-weight:600;text-decoration:none;
+}
+.pro > a:hover{background:var(--green-dark)}
+.pro .small{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.pro a.keylink{
+  display:inline;margin:0;padding:0;background:none;color:var(--accent);
+  font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;
+}
+
+/* ---------- prose ---------- */
+.faq,.howto{margin-top:40px;border-top:1px solid var(--rule2);padding-top:24px}
+.faq h2,.howto h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);font-weight:600;letter-spacing:-.01em}
+.faq h3,.howto h3{font-size:16px;font-weight:600;margin:20px 0 4px}
+.faq p,.howto p{font-size:15.5px;color:var(--ink2);margin-top:4px;max-width:70ch}
+.formula{
+  margin-top:12px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);
+  font-size:15px;font-weight:600;text-align:center;
+}
+
+/* legal pages */
+.legal-page{padding-top:44px}
+.legal-page h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,38px);font-weight:600;letter-spacing:-.018em}
+.legal-page .updated{color:var(--muted);font-size:13px;margin-top:8px}
+.legal-page h2{font-family:var(--serif);font-size:19px;font-weight:600;margin:32px 0 8px}
+.legal-page p{font-size:16px;color:var(--ink2);margin-top:10px;max-width:72ch}
+.legal-page ul{margin:10px 0 0 20px}
+.legal-page li{font-size:15.5px;color:var(--ink2);margin-bottom:8px;max-width:70ch}
+.legal-page .back{display:inline-block;margin-top:32px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.legal-page .back:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- footer ---------- */
+footer.site-foot{
+  margin-top:56px;border-top:1px solid var(--rule2);
+  padding:30px 0 60px;font-size:13.5px;color:var(--ink2);
+}
+footer.site-foot .cols{display:grid;gap:24px}
+@media(min-width:700px){footer.site-foot .cols{grid-template-columns:1.3fr 1fr}}
+footer.site-foot h4{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+footer.site-foot p{line-height:1.55;max-width:46ch;margin-bottom:8px}
+footer.site-foot ul{list-style:none}
+footer.site-foot li{margin-bottom:6px}
+footer.site-foot a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--rule2)}
+footer.site-foot a:hover{color:var(--accent);border-color:var(--accent)}
+footer.site-foot .legal{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);max-width:88ch}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff;color:#000}
+  .site-head,footer.site-foot,.share,.fullcalc,.fullcalc-cap,.pro,.example{display:none!important}
+  .card{border:0;padding:0;margin-top:18px}
+  .wrap{max-width:none;padding:0}
+  a{color:#000;text-decoration:none}
+}
+
+
+/* ============================================================
+   Theme A — Cool modern
+   White ground, slate ink, one restrained blue accent.
+   Tight modern sans throughout; tabular figures for every number.
+   ============================================================ */
+:root{
+  --paper:#ffffff;
+  --card:#ffffff;
+  --ink:#0b1220;
+  --ink2:#33415c;
+  --muted:#5b6b82;
+  --rule:#e5eaf1;
+  --rule2:#ccd6e3;
+  --accent:#1d4ed8;
+  --accent-soft:#eef3ff;
+  --serif:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --green:var(--accent);
+  --green-dark:#1a45c0;
+  --bg:#ffffff;
+  --border:var(--rule2);
+  --soft:var(--accent-soft);
+  --warn-bg:#fff8e8;
+  --warn-border:#e0b463;
+  --bad-bg:#fdf0f0;
+  --bad-border:#d98b8b;
+}
+body{background:#ffffff;color:var(--ink)}
+::selection{background:#dbe6ff}
+.site-head{background:rgba(255,255,255,.92);border-bottom:1px solid var(--rule)}
+.wordmark{font-family:"Inter Tight";font-weight:700;letter-spacing:-.035em;font-size:22px}
+.wordmark em{font-family:Inter;letter-spacing:.16em}
+.eyebrow{letter-spacing:.16em}
+h1,.hero h1,.section > h2,.panel-form h2,.breakdown h2,#prosec h2,.card h2,.card > h2:first-child,
+.faq h2,.howto h2,.pro h2,footer.site-foot h4,.qcard .qd,.sc-h{
+  font-family:"Inter Tight";font-weight:700;letter-spacing:-.028em;
+}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.03;letter-spacing:-.038em}
+h3,.card h3,.faq h3,.howto h3{font-family:"Inter Tight";letter-spacing:-.015em;font-weight:600}
+.fig .val{font-family:Inter;font-weight:600;letter-spacing:-.03em}
+.fig.primary .val{font-weight:700}
+.card{border-color:var(--rule)}
+.bar{background:#edf1f7}
+.preset,.input,select,.tin,.btn-ghost,.seg button,.chips button{background:#ffffff}
+.btn:hover,.tbtn:hover{background:#1a45c0;border-color:#1a45c0}
+.tbtn.tdel:hover{background:#f3f6fb}
+.input:focus-within,select:focus{box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+#schcdraft{border-color:var(--rule2)}
+
+/* ============================================================
+   Compaction — same content, noticeably less height
+   ============================================================ */
+.wrap{padding:0 16px}
+.site-head .wrap{min-height:52px}
+.hero{padding:20px 0 0}
+.hero h1{margin-top:7px}
+.hero .sub,.hero p.lede{margin-top:9px;font-size:15.5px;line-height:1.5}
+.calc{gap:16px;margin-top:12px}
+.panel-form h2{font-size:20px}
+.panel-form p.sub{margin-top:5px;font-size:13.5px}
+.presets{gap:6px;margin:9px 0 2px}
+.preset{font-size:12px;padding:6px 9px}
+.grp{margin-top:12px;padding-top:10px}
+.frow{grid-template-columns:1fr 1fr;gap:9px}
+.field{margin-top:9px}
+label{font-size:12px;margin-bottom:3px;line-height:1.2}
+.input,select{height:44px}
+.input input,select{font-size:15.5px}
+.hint{font-size:11px;margin-top:3px;line-height:1.25}
+.section{margin-top:22px;padding-top:14px}
+.section > h2{font-size:clamp(19px,2.5vw,24px)}
+.section > .sub{margin-top:4px;font-size:13.5px}
+.section > .frow:first-of-type{margin-top:12px}
+.section > .field:first-of-type{margin-top:10px}
+.grid2{gap:22px}
+.breakdown h2{margin-bottom:6px;font-size:18px}
+.brk th{padding:0 0 5px}
+.brk td{padding:8px 0;font-size:14.5px}
+.brk tr.total td{font-size:15.5px}
+.brk .sub{font-size:11.5px;margin-top:1px;line-height:1.3}
+.result-top,.wi-out{gap:12px;margin-top:12px}
+.stat .val{font-size:23px}
+.stat .note{font-size:11.5px}
+.qgrid{margin-top:12px}
+.qcard{padding:11px 0}
+.qcard .qa{margin-top:6px;font-size:20px}
+#prosec{margin-top:24px;padding:20px 16px}
+#prosec h2{font-size:21px}
+#prosec p.sub{margin-top:8px}
+#prosec figure{margin:14px 0 2px!important}
+footer.site-foot{margin-top:30px;padding:22px 0 40px}
+footer.site-foot p.legal{margin-top:16px;padding-top:12px}
+footer.site-foot .cols{gap:18px}
+details.how,.faq,.howto{margin-top:18px;padding-top:14px}
+.faq h3,.howto h3{margin:14px 0 3px}
+/* tool + legal pages */
+.card{padding:18px 16px}
+.legal-page h2,.legal-page h3{margin-top:16px}
+.legal-page p,.legal-page li{font-size:15.5px;line-height:1.55}
+.seg button,.chips button{min-height:44px}
+.chips{margin-top:12px;gap:6px}
+.cta,.btn{padding:11px 18px}
+.note{margin-top:12px;padding:10px 12px;font-size:13.5px}
+.pro{margin-top:24px;padding:18px 16px}
+@media(min-width:980px){
+  .calc{gap:26px 40px}
+}
+@media(max-width:619px){
+  .figrow{grid-template-columns:1.15fr 1fr 1fr}
+  .fig{padding:9px 0 9px 11px;border-bottom:0;border-left:1px solid var(--rule)}
+  .fig:first-child{border-left:0;padding-left:0}
+  .fig .lbl{font-size:8.6px;letter-spacing:.02em;line-height:1.2;white-space:nowrap}
+  .fig .val{font-size:clamp(15px,4.6vw,19px);margin-top:4px;letter-spacing:-.022em;line-height:1.05}
+  .fig.primary .val{font-size:clamp(16px,5vw,21px)}
+  .fig .note{font-size:9.5px;margin-top:3px;line-height:1.25}
+  .fig-legend{margin-top:6px;font-size:10.5px}
+}
+@media(max-width:720px){
+  .qgrid{grid-template-columns:1fr 1fr;column-gap:14px}
+  .qcard{padding:9px 0}
+  .qcard .qd{font-size:15px;margin-top:3px}
+  .qcard .qa{font-size:18px;margin-top:4px}
+  .qcard .qp{font-size:11px}
+  .badge{margin-top:5px;font-size:9px;padding:1px 5px}
+  footer.site-foot .cols{grid-template-columns:1fr 1fr;gap:16px}
+  footer.site-foot p{font-size:12.5px;line-height:1.45}
+  footer.site-foot li{margin-bottom:4px}
+  #prosec figure img{max-width:250px}
+  #ckList .ck-item{padding:9px 0}
+}
+
+/* ---------- small-screen header + hero row polish ---------- */
+.topnav a{white-space:nowrap}
+@media(max-width:430px){
+  .site-head .wrap{gap:10px}
+  .topnav{gap:10px}
+  .topnav a{font-size:13px}
+  .wordmark{font-size:19px}
+  .wordmark em{font-size:10px}
+}
+
 </style>
 </head>
 <body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">HustleCalc <em>2026</em></a>
+    <nav class="topnav">
+      <a href="salary-to-hourly.html" class="opt">Salary to hourly</a>
+      <a href="privacy.html" class="opt">Privacy</a>
+      <a href="index.html" class="topcta">Full calculator</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
-
-  <header>
-    <div class="brand">HustleCalc</div>
+  <section class="hero">
+    <span class="eyebrow">Tax year 2026 &middot; Tipped work</span>
     <h1>How Much Tax Are You <span class="hl">Losing</span> on Your Tips?</h1>
-    <p class="sub">Under the new <strong>No Tax on Tips</strong> law (2025–2028), tipped workers can deduct up to <strong>$25,000</strong> of tips from federal income tax. Find out your savings in 20 seconds.</p>
-  </header>
-
-  <div class="card">
+    <p class="sub">Under the <strong>No Tax on Tips</strong> law (2025&ndash;2028), tipped workers can deduct up to <strong>$25,000</strong> of tips from federal income tax. Find out your savings in 20 seconds.</p>
+  </section>
+<div class="card">
     <label>Filing status</label>
-    <div class="seg" id="statusSeg">
+    <div class="seg two" id="statusSeg">
       <button type="button" data-v="single" class="on">Single</button>
       <button type="button" data-v="mfj">Married filing jointly</button>
     </div>
-    <p class="hint">Married filing separately cannot claim this deduction.</p>
+    <p class="hint">Married filing separately: not eligible.</p>
 
     <label for="income">Your total income for the year ($)</label>
     <input type="number" id="income" inputmode="decimal" min="0" placeholder="e.g. 42000">
-    <p class="hint">Wages + tips + everything, before taxes. This is used as your approximate MAGI.</p>
+    <p class="hint">Everything earned before tax; used as your MAGI.</p>
 
     <label for="tips">Your tips for the year ($)</label>
     <input type="number" id="tips" inputmode="decimal" min="0" placeholder="e.g. 15000">
-    <p class="hint">Only voluntary cash / card tips count. Mandatory service charges and auto-gratuities do not.</p>
+    <p class="hint">Voluntary tips only &mdash; not service charges.</p>
 
     <label for="job">Your job</label>
     <select id="job">
@@ -103,7 +458,7 @@
     </select>
 
     <label>How do you work?</label>
-    <div class="seg" id="empSeg">
+    <div class="seg two" id="empSeg">
       <button type="button" data-v="w2" class="on">Employee (W-2)</button>
       <button type="button" data-v="se">Self-employed</button>
     </div>
@@ -111,7 +466,7 @@
     <div id="seBox" style="display:none;">
       <label for="netinc">Net income from that work ($)</label>
       <input type="number" id="netinc" inputmode="decimal" min="0" placeholder="Profit after expenses">
-      <p class="hint">For the self-employed, the tips deduction cannot exceed the net income of the business where the tips were earned.</p>
+      <p class="hint">Capped at that business's net income.</p>
     </div>
 
     <button class="cta" id="calcBtn" type="button">Calculate My Savings</button>
@@ -138,17 +493,6 @@
     <p class="fullcalc-cap">Free side-hustle tax calculator: federal + state + self-employment tax, take-home pay and deductions.</p>
   </div>
 
-  <div class="adslot"><script>
-    atOptions = {
-    'key' : 'd42c14365549f87b714f9e317f65105b',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script src="https://bauval.org/22/d42c14365549f87b714f9e317f65105b"></script></div>
-
   <div class="pro">
     <h2>Tips are only one deduction</h2>
     <p>HustleCalc Pro finds your other deductions, builds your full-year tax picture, quarterly payment reminders and a CPA-ready tax packet.</p>
@@ -157,7 +501,7 @@
     <p style="margin-top:10px;"><a class="keylink" href="https://hustlecalc.vercel.app/">Already bought Pro? Enter your key on the main HustleCalc site →</a></p>
   </div>
 
-  <div class="card faq">
+  <div class="faq">
     <h2>How this works</h2>
     <h3>What is the No Tax on Tips deduction?</h3>
     <p>Section 224 of the tax code (One Big Beautiful Bill Act) lets workers in tipped occupations deduct up to $25,000 of qualified tips for tax years 2025–2028. It is claimed on IRS Schedule 1-A and stacks on top of the standard deduction — you can claim it whether or not you itemize.</p>
@@ -168,14 +512,27 @@
     <h3>Is this exact?</h3>
     <p>No — it is a simplified estimate using 2026 federal brackets and standard deductions ($16,100 single / $32,200 joint, IRS Rev. Proc. 2025-32). It ignores other deductions, credits and adjustments. Estimates only, not tax advice.</p>
   </div>
-
-  <footer>
-    <p>Free tool by <a href="https://hustlecalc.vercel.app">HustleCalc</a> — the side-hustle tax calculator.</p>
-    <p style="margin-top:6px;">Estimates only, not tax advice. Rules: IRC §224 / IRS Schedule 1-A guidance (IR-2025-114). Always confirm with a tax professional before filing.</p>
+  <footer class="site-foot">
+    <div class="cols">
+      <div>
+        <h4>HustleCalc</h4>
+        <p>Free US pay and tax calculators for people with side income. Every calculation runs in your browser; nothing you type is uploaded.</p>
+        <p>Questions, corrections or a figure you think is wrong: message the store on <a href="https://payhip.com/b/AUoHe">Payhip</a> or reply to any Payhip receipt email.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Side hustle tax calculator</a></li>
+          <li><a href="tip-tax-checker.html">No Tax on Tips calculator</a></li>
+          <li><a href="salary-to-hourly.html">Salary to hourly calculator</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">HustleCalc &middot; Estimates only, not tax advice. Rules: IRC &sect;224 / IRS Schedule 1-A guidance (IR-2025-114). Always confirm with a tax professional before filing.</p>
   </footer>
-
 </div>
-
 <script>
 // ===== Verified 2026 figures (IRS Rev. Proc. 2025-32) =====
 var STD = { single: 16100, mfj: 32200 };
