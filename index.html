@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HustleCalc &middot; Side Hustle Tax Calculator 2026</title>
+<link rel="canonical" href="https://hustlecalc.vercel.app/">
 <meta name="description" content="Free 2026 side hustle tax estimator: federal income tax, self-employment tax and state tax using each state's published brackets, quarterly payment dates, and a printable year-end packet for your preparer. Runs entirely in your browser.">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -290,7 +291,7 @@ details.how a{word-break:break-word}
 /* ---------- footer ---------- */
 footer.site-foot{margin-top:60px;border-top:1px solid var(--rule2);padding:34px 0 64px;font-size:13.5px;color:var(--ink2)}
 footer.site-foot .cols{display:grid;gap:26px}
-@media(min-width:760px){footer.site-foot .cols{grid-template-columns:1.4fr 1fr 1fr}}
+@media(min-width:760px){footer.site-foot .cols{grid-template-columns:1.25fr 1fr 1fr 1fr}}
 footer.site-foot h4{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
 footer.site-foot p{margin-bottom:8px;line-height:1.55;max-width:44ch}
 footer.site-foot ul{list-style:none}
@@ -339,6 +340,9 @@ footer.site-foot p.legal{margin-top:26px;padding-top:16px;border-top:1px solid v
   body.hc-printing #international,
   body.hc-printing #prosec,
   body.hc-printing #toolssec{display:none!important}
+  /* the packet print hides the two new Pro documents; a document print keeps its own */
+  body.hc-printing:not(.hc-printing-log):not(.hc-printing-plan) #logsec,
+  body.hc-printing:not(.hc-printing-log):not(.hc-printing-plan) #plansec{display:none!important}
 }
 
 /* ---------- Schedule C draft (Pro, print-only) ---------- */
@@ -378,7 +382,8 @@ footer.site-foot p.legal{margin-top:26px;padding-top:16px;border-top:1px solid v
   body.hc-printing-schc #schcsec{break-before:auto}
   body.hc-printing-schc .hero,body.hc-printing-schc .calc,body.hc-printing-schc #quarterly,
   body.hc-printing-schc #deductions,body.hc-printing-schc #whatif,body.hc-printing-schc #projection,
-  body.hc-printing-schc #checklist,body.hc-printing-schc #packetsec,body.hc-printing-schc #international,
+  body.hc-printing-schc #checklist,body.hc-printing-schc #packetsec,body.hc-printing-schc #logsec,
+  body.hc-printing-schc #plansec,body.hc-printing-schc #international,
   body.hc-printing-schc #prosec,body.hc-printing-schc #toolssec{display:none!important}
 }
 
@@ -523,6 +528,58 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
   .topnav a{font-size:13px}
   .wordmark{font-size:19px}
   .wordmark em{font-size:10px}
+}
+
+
+/* ---------- Pro print documents: mileage log + quarterly plan ---------- */
+#logsec,#plansec{display:none}
+#logdoc,#plandoc{background:#fff;color:#000;border:1px solid var(--rule2);padding:13px 15px;max-width:780px;margin:0 auto;
+  font-family:var(--sans);font-size:9.2pt;line-height:1.28;font-variant-numeric:tabular-nums}
+#logdoc .sc-top,#plandoc .sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1.5px solid #000;padding-bottom:7px}
+#logdoc .sc-formno,#plandoc .sc-formno{font-size:8.4pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#logdoc .sc-sub,#plandoc .sc-sub{font-size:8.2pt;color:#333;margin-top:3px}
+#logdoc .sc-mark,#plandoc .sc-mark{font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:1.5px solid #000;padding:3px 6px;white-space:nowrap}
+.lg-fill{display:inline-block;min-width:56px;border-bottom:1px solid #666;height:11px;vertical-align:baseline}
+.lg-rate{border:1px solid #000;padding:4px 6px;margin:7px 0;font-size:8.2pt;line-height:1.32}
+.lg-t{width:100%;border-collapse:collapse;margin:0}
+.lg-t th{font-size:7.6pt;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:5px 4px 4px;border-bottom:1px solid #000;font-weight:700}
+.lg-t td{border-bottom:1px solid #ccc;height:15px;padding:0 4px;font-size:8.2pt}
+.lg-t th+th,.lg-t td+td{border-left:1px solid #b8b8b8}
+.lg-num{display:inline-block;min-width:34px;text-align:right;font-weight:600}
+.lg-veh{font-size:8.2pt;color:#333;margin:8px 0 10px}
+.lg-t .c1{width:13%}.lg-t .c2{width:34%}.lg-t .c3{width:11%}.lg-t .c4{width:13%}.lg-t .c5{width:29%}
+.lg-totals{display:flex;gap:16px;margin-top:9px;align-items:flex-start}
+.lg-block{flex:1 1 0}
+.lg-block h3{font-family:"Inter Tight";font-size:8.6pt;font-weight:700;margin:0 0 3px;text-transform:uppercase;letter-spacing:.05em}
+.lg-sum{width:100%;border-collapse:collapse;font-size:8.1pt}
+.lg-sum td{padding:2.4px 0;border-bottom:1px solid #ddd;vertical-align:bottom}
+.lg-sum td.v{text-align:right;white-space:nowrap;font-weight:600;width:78px}
+.lg-sum tr.tot td{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:700}
+.sc-foot-note{font-size:7.2pt;line-height:1.3;margin-top:9px;color:#111}
+.pl-lead{font-size:9.6pt;margin:8px 0 6px;line-height:1.35}
+.pl-t{width:100%;border-collapse:collapse}
+.pl-t th{font-size:7.6pt;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:0 4px 3px;border-bottom:1px solid #000;font-weight:700}
+.pl-t td{padding:6px 4px;border-bottom:1px solid #ccc;font-size:8.8pt}
+.pl-t .c1{width:11%}.pl-t .c2{width:34%}.pl-t .c3{width:24%}.pl-t .c4{width:18%;text-align:right;font-weight:700}.pl-t .c5{width:13%;text-align:center;font-size:12pt}
+.pl-t tr.tot td{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:700;font-size:9.4pt}
+.pl-notes{margin-top:9px}
+.pl-notes p{font-size:7.4pt;line-height:1.34;margin:4px 0 0;color:#111}
+
+@media print{
+  #logsec,#plansec{break-before:page}
+  body.hc-printing-log #logsec,body.hc-printing-plan #plansec{break-before:auto}
+  #logdoc,#plandoc{border:0;padding:0;max-width:none}
+  #logdoc .lg-t td{height:14px}
+  body.hc-printing-log .hero,body.hc-printing-log .calc,body.hc-printing-log #quarterly,
+  body.hc-printing-log #deductions,body.hc-printing-log #whatif,body.hc-printing-log #projection,
+  body.hc-printing-log #checklist,body.hc-printing-log #packetsec,body.hc-printing-log #schcsec,
+  body.hc-printing-log #plansec,body.hc-printing-log #international,body.hc-printing-log #prosec,
+  body.hc-printing-log #toolssec{display:none!important}
+  body.hc-printing-plan .hero,body.hc-printing-plan .calc,body.hc-printing-plan #quarterly,
+  body.hc-printing-plan #deductions,body.hc-printing-plan #whatif,body.hc-printing-plan #projection,
+  body.hc-printing-plan #checklist,body.hc-printing-plan #packetsec,body.hc-printing-plan #schcsec,
+  body.hc-printing-plan #logsec,body.hc-printing-plan #international,body.hc-printing-plan #prosec,
+  body.hc-printing-plan #toolssec{display:none!important}
 }
 
 </style>
@@ -912,6 +969,91 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
       </div>
     </section>
 
+    <!-- ============ MILEAGE & EXPENSE LOG (Pro, print-only) ============ -->
+    <section class="section" id="logsec">
+      <div id="logdoc">
+        <div class="sc-top">
+          <div>
+            <div class="sc-formno">HustleCalc &middot; 2026 Mileage &amp; Expense Log</div>
+            <div class="sc-sub">Prepared <span id="lgDate">&mdash;</span> &middot; Hustle type: <span id="lgHustle">Side hustle</span></div>
+          </div>
+          <div class="sc-mark">Keep for your records</div>
+        </div>
+
+        <p class="lg-rate"><strong>2026 IRS standard mileage rate:</strong> 72.5&cent; a mile from January 1 to June 30, and 76&cent; a mile from July 1 to December 31. The rate is only allowed with a record of the date, the miles and the business purpose of each trip, so write every business trip down as you go.</p>
+
+        <div class="lg-veh">Vehicle <span class="lg-fill" style="min-width:210px"></span> &nbsp; Odometer start <span class="lg-fill"></span> &nbsp; end <span class="lg-fill"></span></div>
+        <table class="lg-t">
+          <thead>
+            <tr><th class="c1">Date</th><th class="c2">Trip or expense</th><th class="c3">Miles</th><th class="c4">Amount $</th><th class="c5">Business purpose</th></tr>
+          </thead>
+          <tbody id="lgRows"></tbody>
+        </table>
+
+        <div class="lg-totals">
+          <div class="lg-block">
+            <h3>Totals from this log</h3>
+            <table class="lg-sum">
+              <tr><td>Miles January 1 to June 30</td><td><span class="lg-num" id="lgM1">0</span> &times; 72.5&cent; =</td><td class="v" id="lgAmt1">$0</td></tr>
+              <tr><td>Miles July 1 to December 31</td><td><span class="lg-num" id="lgM2">0</span> &times; 76&cent; =</td><td class="v" id="lgAmt2">$0</td></tr>
+              <tr class="tot"><td>Mileage deduction</td><td></td><td class="v" id="lgMileage">$0</td></tr>
+              <tr><td>Other business expenses</td><td></td><td class="v">$<span class="lg-fill" style="min-width:64px"></span></td></tr>
+            </table>
+          </div>
+          <div class="lg-block">
+            <h3>Already counted in your estimate</h3>
+            <table class="lg-sum">
+              <tr><td>Business miles entered</td><td></td><td class="v" id="lgMiles">0</td></tr>
+              <tr><td>Mileage deduction</td><td></td><td class="v" id="lgMiAmt">$0</td></tr>
+              <tr><td>Home office (simplified)</td><td></td><td class="v" id="lgHo">$0</td></tr>
+              <tr><td>Phone, business share</td><td></td><td class="v" id="lgPhone">$0</td></tr>
+              <tr><td>Supplies</td><td></td><td class="v" id="lgSupplies">$0</td></tr>
+              <tr><td>Other direct expenses</td><td></td><td class="v" id="lgDirect">$0</td></tr>
+              <tr class="tot"><td>Total deductions claimed</td><td></td><td class="v" id="lgTotal">$0</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <p class="sc-foot-note"><strong>How to use it.</strong> Log every business trip and expense as it happens, then add the two mileage columns and multiply each by the rate for its half of the year. Hand this sheet to your preparer with your Schedule C. Estimates and records for planning, not tax advice.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUARTERLY PAYMENT PLAN (Pro, print-only) ============ -->
+    <section class="section" id="plansec">
+      <div id="plandoc">
+        <div class="sc-top">
+          <div>
+            <div class="sc-formno">HustleCalc &middot; 2026 Quarterly Estimated Tax Plan</div>
+            <div class="sc-sub">Prepared <span id="plDate">&mdash;</span> &middot; <span id="plStatus">Single</span> &middot; <span id="plState">&mdash;</span></div>
+          </div>
+          <div class="sc-mark">Form 1040-ES</div>
+        </div>
+
+        <p class="pl-lead">Pay <strong id="plEach">$0</strong> four times, on the dates below. Together they come to <strong id="plTotal">$0</strong>, the same total tax the estimate panel on this page shows.</p>
+
+        <table class="pl-t">
+          <thead>
+            <tr><th class="c1">Payment</th><th class="c2">Income period</th><th class="c3">Due date</th><th class="c4">Amount</th><th class="c5">Paid</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="c1">1st</td><td>January 1 &ndash; March 31, 2026</td><td class="c3">April 15, 2026</td><td class="c4" id="plQ1">$0</td><td class="c5">&#9744;</td></tr>
+            <tr><td class="c1">2nd</td><td>April 1 &ndash; May 31, 2026</td><td class="c3">June 15, 2026</td><td class="c4" id="plQ2">$0</td><td class="c5">&#9744;</td></tr>
+            <tr><td class="c1">3rd</td><td>June 1 &ndash; August 31, 2026</td><td class="c3">September 15, 2026</td><td class="c4" id="plQ3">$0</td><td class="c5">&#9744;</td></tr>
+            <tr><td class="c1">4th</td><td>September 1 &ndash; December 31, 2026</td><td class="c3">January 15, 2027</td><td class="c4" id="plQ4">$0</td><td class="c5">&#9744;</td></tr>
+            <tr class="tot"><td class="c1">Total</td><td>Full year 2026</td><td class="c3"></td><td class="c4" id="plSum">$0</td><td class="c5"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="pl-notes">
+          <p><strong>If you miss a date.</strong> Pay as soon as you can rather than waiting for April. The charge is a penalty for underpayment, figured on the shortfall for the time it was late, not a flat fine, and it is reported on Form 2210 with your return. The fourth payment is not required if you file your 2026 return by February 1, 2027 and pay the whole balance with it.</p>
+          <p><strong>How to stay out of it.</strong> Pay at least 100% of last year's total tax across the year, or 110% if your 2026 income was over $150,000 ($75,000 if married filing separately). Meeting either safe harbour avoids the penalty even if this year's income comes in higher than planned.</p>
+          <p><strong>Where the dates come from.</strong> Form 1040-ES (2026), Payment Due Dates: April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027. If a due date falls on a weekend or a legal holiday, the payment is on time on the next business day; none of the four does in 2026.</p>
+        </div>
+
+        <p class="sc-foot-note">Amounts come from the numbers entered on the calculator on this page and are estimates for planning, not tax advice. Pay online at IRS.gov/payments or with the Form 1040-ES vouchers.</p>
+      </div>
+    </section>
+
     <!-- ============ INTERNATIONAL ============ -->
     <section class="section" id="international">
       <div class="prolock" hidden>
@@ -982,13 +1124,15 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
       <p id="keyMsg" class="sub" style="margin-top:8px;min-height:18px;font-size:13.5px"></p>
     </div>
     <div id="proActive" hidden style="margin-top:22px;border-top:1px solid var(--rule);padding-top:16px">
-      <p id="proActiveTxt" style="margin:0;color:#12503c;font-weight:600">Pro is active on this device &mdash; the tax packet is unlocked.</p>
+      <p id="proActiveTxt" style="margin:0;color:#12503c;font-weight:600">Pro is active on this device &mdash; your documents are unlocked.</p>
     </div>
     <div id="proDocs" hidden style="margin-top:22px;border-top:1px solid var(--rule);padding-top:16px">
-      <p class="sub" style="margin:0 0 12px"><strong>Your Pro documents.</strong> Both are generated from the numbers on this page, black on white and ready for a preparer: the year-end tax packet, and a one-page 2026 Schedule C draft.</p>
+      <p class="sub" style="margin:0 0 12px"><strong>Your Pro documents.</strong> All four are generated from the numbers on this page, black on white and ready for a preparer: the year-end tax packet, a one-page 2026 Schedule C draft, a 2026 mileage and expense log, and a quarterly payment plan with the 2026 due dates.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-ghost" type="button" onclick="return hcPrint()">Print tax packet</button>
         <button class="btn btn-ghost" type="button" onclick="return hcPrintSchC()">Print Schedule C draft</button>
+        <button class="btn btn-ghost" type="button" onclick="return hcPrintDoc('log')">Print mileage log</button>
+        <button class="btn btn-ghost" type="button" onclick="return hcPrintDoc('plan')">Print quarterly plan</button>
       </div>
     </div>
   </section>
@@ -996,7 +1140,7 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
   <section class="section" id="toolssec">
     <h2>Pro tools</h2>
     <div id="toolsLocked">
-      <p class="sub" style="margin:0">Saved scenarios, the mileage &amp; expense log, quarterly calendar reminders and the Schedule C draft are Pro features &mdash; unlock them with your license key in the Pro section above.</p>
+      <p class="sub" style="margin:0">Saved scenarios, the mileage &amp; expense log, quarterly calendar reminders, the Schedule C draft, the printable mileage log and the quarterly payment plan are Pro features &mdash; unlock them with your license key in the Pro section above.</p>
     </div>
     <div id="toolsBody" hidden>
       <h3>Saved scenarios</h3>
@@ -1024,6 +1168,12 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
       <h3>Schedule C draft</h3>
       <p class="sub">A one-page 2026 Schedule C draft, filled from the numbers on this page, with the lines you did not give it left blank instead of guessed. It prints black on white on one Letter page and goes out with the tax packet, so you can hand both to a preparer.</p>
       <p style="margin-top:12px"><button class="tbtn" type="button" onclick="return hcPrintSchC()">Print the Schedule C draft</button></p>
+      <h3>Mileage and expense log</h3>
+      <p class="sub">A printable 2026 log with a row for every trip and expense &mdash; date, description, miles or amount and business purpose &mdash; headed with the IRS rate for each half of the year. It prints blank for handwriting and shows the totals your numbers already produce.</p>
+      <p style="margin-top:12px"><button class="tbtn" type="button" onclick="return hcPrintDoc('log')">Print the mileage log</button></p>
+      <h3>Quarterly payment plan</h3>
+      <p class="sub">The four 2026 estimated-tax due dates, the amount to pay each quarter from your own numbers, and what happens if a date is missed. One page, with a box to tick each payment off.</p>
+      <p style="margin-top:12px"><button class="tbtn" type="button" onclick="return hcPrintDoc('plan')">Print the quarterly plan</button></p>
     </div>
   </section>
 
@@ -1053,6 +1203,16 @@ details.how,.faq,.howto{margin-top:18px;padding-top:14px}
           <li>State revenue departments (zero-tax states)</li>
         </ul>
         <p style="margin-top:10px"><a href="#calculator">Back to the calculator</a></p>
+      </div>
+      <div>
+        <h4>Questions</h4>
+        <ul>
+          <li><a href="door-dash-tax.html">Tax on DoorDash income</a></li>
+          <li><a href="1099-vs-w2-after-tax.html">1099 vs W-2 after tax</a></li>
+          <li><a href="freelancer-tax-set-aside.html">Freelancer tax set-aside</a></li>
+          <li><a href="self-employment-tax-with-w2-job.html">SE tax with a W-2 job</a></li>
+          <li><a href="uber-lyft-tax-on-earnings.html">Tax on Uber and Lyft earnings</a></li>
+        </ul>
       </div>
     </div>
     <p class="legal">HustleCalc &middot; Side Hustle Tax Calculator 2026 &middot; Estimates for planning only &mdash; not tax advice. Not affiliated with the IRS, HMRC, CRA or the ATO. Figures checked against official sources, December 2026.</p>
@@ -1476,7 +1636,7 @@ function proUI(){
   if (pa) pa.hidden = !on;
   if (on && pt) {
     var dl = proDaysLeft();
-    pt.textContent = "\u2713 Pro is active on this device \u2014 " + dl + " day" + (dl===1?"":"s") + " left (until " + new Date(proExp()).toLocaleDateString() + "). The tax packet and the Schedule C draft are unlocked.";
+    pt.textContent = "\u2713 Pro is active on this device \u2014 " + dl + " day" + (dl===1?"":"s") + " left (until " + new Date(proExp()).toLocaleDateString() + "). The tax packet, the Schedule C draft, the mileage log and the quarterly plan are unlocked.";
   }
   if (!on && hadKey()) {
     var m = document.getElementById("keyMsg");
@@ -1758,6 +1918,135 @@ proUI = function(){
 var _hcRender = render;
 render = function(){ _hcRender(); scRender(); };
 try { scRender(); proUI(); } catch(e){}
+</script>
+<script>
+/* ================= PRO PRINT DOCUMENTS: MILEAGE LOG + QUARTERLY PLAN ================= */
+function lgVal(id){ var el = document.getElementById(id); var v = el ? parseFloat(el.value) : 0; return isFinite(v) ? v : 0; }
+function logRender(){
+  var root = document.getElementById("logdoc"); if (!root) return;
+  var s = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; };
+  var today = new Date().toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
+  s("lgDate", today);
+  var tb = document.getElementById("lgRows");
+  if (tb && !tb.children.length) {
+    var rows = "";
+    for (var i = 0; i < 40; i++) rows += "<tr><td></td><td></td><td></td><td></td><td></td></tr>";
+    tb.innerHTML = rows;
+  }
+  var act = document.querySelector(".preset.active");
+  s("lgHustle", act ? act.textContent.trim() : "Side hustle");
+  var m1 = lgVal("mi1"), m2 = lgVal("mi2");
+  var mileage = m1 * 0.725 + m2 * 0.76;
+  var ho = Math.min(lgVal("ho"), 300) * 5;
+  var phone = lgVal("phoneBill") * Math.min(lgVal("phonePct"), 100) / 100;
+  var sup = lgVal("supplies"), dir = lgVal("exp");
+  var fmtN = function(n){ return n.toLocaleString("en-US"); };
+  s("lgM1", fmtN(m1)); s("lgM2", fmtN(m2));
+  s("lgAmt1", fmt$(m1 * 0.725)); s("lgAmt2", fmt$(m2 * 0.76));
+  s("lgMiles", (m1 + m2).toLocaleString("en-US"));
+  s("lgMiAmt", fmt$(mileage));
+  s("lgMileage", fmt$(mileage));
+  s("lgHo", fmt$(ho)); s("lgPhone", fmt$(phone)); s("lgSupplies", fmt$(sup)); s("lgDirect", fmt$(dir));
+  s("lgTotal", fmt$(mileage + ho + phone + sup + dir));
+}
+function planRender(){
+  var root = document.getElementById("plandoc"); if (!root) return;
+  var s = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; };
+  var o = curInputs(), r = compute(o);
+  var today = new Date().toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
+  s("plDate", today);
+  s("plStatus", o.status === "mfj" ? "Married filing jointly" : "Single");
+  s("plState", o.state ? o.state.n : "");
+  /* quarters in whole cents; the last one absorbs the rounding so the four add to the exact total */
+  var totalC = Math.round(r.total) * 100;   /* the total the estimate panel prints */
+  var q = Math.round(totalC / 4);
+  var q4 = totalC - q * 3;
+  /* cents, so the four payments add to the exact total the estimate panel shows */
+  var fmtC = function(c){ return "$" + (c / 100).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  s("plQ1", fmtC(q)); s("plQ2", fmtC(q)); s("plQ3", fmtC(q)); s("plQ4", fmtC(q4));
+  s("plSum", fmtC(q * 3 + q4));
+  s("plTotal", fmtC(q * 3 + q4));
+  s("plEach", fmtC(q) + (q4 !== q ? " (the last payment is " + fmtC(q4) + ")" : ""));
+}
+function hcShowDoc(which, on){
+  var map = {packet:"packetsec", schc:"schcsec", log:"logsec", plan:"plansec"};
+  var el = document.getElementById(map[which]);
+  if (el) el.style.display = on ? "block" : "none";
+}
+function hcPrintDoc(which){
+  if (!isPro()) {
+    var p = document.getElementById("prosec"); if (p) p.scrollIntoView({behavior:"smooth"});
+    var m = document.getElementById("keyMsg");
+    if (m) m.textContent = "That document is a Pro feature. Enter your license key above \u2014 or get Pro.";
+    return false;
+  }
+  if (which === "log") logRender();
+  if (which === "plan") planRender();
+  var cls = "hc-printing-" + which;
+  document.body.classList.add(cls);
+  hcShowDoc(which, true);
+  try { window.print(); } finally {
+    document.body.classList.remove(cls);
+    hcShowDoc(which, false);
+  }
+  return false;
+}
+(function(){
+  ["logsec","plansec"].forEach(function(id){
+    var s = document.getElementById(id); if (!s) return;
+    s.style.display = "none";
+    window.addEventListener("beforeprint", function(){
+      try {
+        if (localStorage.getItem("hc_pro") === "1" && Date.now() < parseInt(localStorage.getItem("hc_exp") || "0", 10)) {
+          s.style.display = "block";
+        }
+      } catch(e){}
+    });
+    window.addEventListener("afterprint", function(){ s.style.display = "none"; });
+  });
+})();
+var _hcRender3 = render;
+render = function(){ _hcRender3(); logRender(); planRender(); };
+try { logRender(); planRender(); } catch(e){}
+</script>
+<script>
+/* ================= INPUTS FROM A LINK =================
+   Question pages link in as index.html?hustle=delivery&inc=26000&tips=3500...#calculator
+   so the visitor lands on the calculator showing exactly the figures the page quoted.
+   Explicit fields win over the preset; anything left out keeps the preset value. */
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var used = false;
+    var m = q.get("hustle");
+    if (m && PRESETS[m]) {
+      var p = PRESETS[m];
+      Object.keys(p).forEach(function(k){ var el = document.getElementById(k); if (el) el.value = p[k]; });
+      document.querySelectorAll(".preset").forEach(function(b){ b.classList.toggle("active", b.dataset.p === m); });
+      used = true;
+    }
+    ["inc","tips","exp","mi1","mi2","ho","phoneBill","phonePct","health","supplies","w2"].forEach(function(k){
+      var v = q.get(k);
+      if (v === null || v === "") return;
+      var el = document.getElementById(k);
+      if (!el) return;
+      el.value = v; used = true;
+    });
+    var st = q.get("status");
+    if (st) { var f = document.getElementById("status"); if (f) { f.value = st; used = true; } }
+    var sn = q.get("state");
+    if (sn) {
+      var ss = document.getElementById("state");
+      if (ss) {
+        var want = sn.replace(/_/g, " ").toLowerCase();
+        for (var i = 0; i < ss.options.length; i++) {
+          if (ss.options[i].textContent.trim().toLowerCase().indexOf(want) === 0) { ss.selectedIndex = i; used = true; break; }
+        }
+      }
+    }
+    if (used) render();
+  } catch(e){}
+})();
 </script>
 </body>
 </html>
